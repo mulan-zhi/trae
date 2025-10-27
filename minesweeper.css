@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    text-align: center;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f5f5f5;
+    border-radius: 5px;
+}
+
+.timer, .mines-left {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    background-color: #000;
+    color: #ff0000;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    min-width: 80px;
+}
+
+.reset-btn {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.reset-btn:hover {
+    background-color: #ccc;
+}
+
+.reset-btn:active {
+    transform: scale(0.95);
+}
+
+.difficulty {
+    margin-bottom: 15px;
+}
+
+.difficulty-btn {
+    background-color: #e0e0e0;
+    border: 1px solid #ccc;
+    padding: 8px 16px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.difficulty-btn.active {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #45a049;
+}
+
+.difficulty-btn:hover:not(.active) {
+    background-color: #d0d0d0;
+}
+
+.game-board {
+    display: inline-grid;
+    gap: 1px;
+    background-color: #999;
+    border: 3px solid;
+    border-color: #fff #ccc #ccc #fff;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    width: 25px;
+    height: 25px;
+    background-color: #c0c0c0;
+    border: 2px solid;
+    border-color: #fff #808080 #808080 #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    user-select: none;
+}
+
+.cell.revealed {
+    background-color: #e0e0e0;
+    border: 1px solid #999;
+    cursor: default;
+}
+
+.cell.flagged {
+    background-color: #c0c0c0;
+}
+
+.cell.mine {
+    background-color: #ff0000;
+}
+
+.cell.exploded {
+    background-color: #ff0000;
+}
+
+/* 数字颜色 */
+.cell.number-1 { color: #0000ff; }
+.cell.number-2 { color: #008000; }
+.cell.number-3 { color: #ff0000; }
+.cell.number-4 { color: #800080; }
+.cell.number-5 { color: #800000; }
+.cell.number-6 { color: #008080; }
+.cell.number-7 { color: #000000; }
+.cell.number-8 { color: #808080; }
+
+.instructions {
+    text-align: left;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    margin-top: 10px;
+}
+
+.instructions h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.instructions p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* 游戏结束弹窗 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-width: 300px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.modal-content h2.win {
+    color: #4CAF50;
+}
+
+.modal-content h2.lose {
+    color: #e74c3c;
+}
+
+.modal-content p {
+    margin: 10px 0 20px;
+    font-size: 18px;
+}
+
+.modal-content button {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.modal-content button:hover {
+    background-color: #2980b9;
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    .container {
+        width: 100%;
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 24px;
+    }
+    
+    .game-info {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .cell {
+        width: 20px;
+        height: 20px;
+        font-size: 14px;
+    }
+    
+    .difficulty-btn {
+        padding: 6px 12px;
+        margin: 0 3px;
+        font-size: 12px;
+    }
+}
+
+/* 标记样式 */
+.cell.flagged::before {
+    content: '🚩';
+    font-size: 16px;
+}
+
+/* 地雷样式 */
+.cell.mine.revealed::before {
+    content: '💣';
+    font-size: 16px;
+}
+
+/* 错误标记样式 */
+.cell.wrong-flag::before {
+    content: '❌';
+    font-size: 16px;
+}

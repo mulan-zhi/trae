@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扫雷游戏</title>
+    <link rel="stylesheet" href="minesweeper.css">
+</head>
+<body>
+    <div class="container">
+        <h1>扫雷游戏</h1>
+        
+        <div class="game-info">
+            <div class="timer">时间: <span id="timer">0</span></div>
+            <div class="mines-left">剩余地雷: <span id="minesLeft">10</span></div>
+            <button id="resetBtn" class="reset-btn">😊</button>
+        </div>
+        
+        <div class="difficulty">
+            <button id="beginner" class="difficulty-btn active">初级</button>
+            <button id="intermediate" class="difficulty-btn">中级</button>
+            <button id="expert" class="difficulty-btn">高级</button>
+        </div>
+        
+        <div class="game-board" id="gameBoard">
+            <!-- 游戏格子将通过JavaScript动态生成 -->
+        </div>
+        
+        <div class="instructions">
+            <h3>游戏说明</h3>
+            <p>左键点击：翻开格子 | 右键点击：标记地雷</p>
+            <p>数字表示周围8个格子中的地雷数量</p>
+            <p>成功标记所有地雷或翻开所有非地雷格子即可获胜</p>
+        </div>
+    </div>
+    
+    <!-- 游戏结束弹窗 -->
+    <div id="gameOverModal" class="modal">
+        <div class="modal-content">
+            <h2 id="gameOverMessage">游戏结束！</h2>
+            <p id="finalStats">你用了 <span id="finalTime">0</span> 秒</p>
+            <button id="playAgainBtn">再玩一次</button>
+        </div>
+    </div>
+    
+    <script src="minesweeper.js"></script>
+</body>
+</html>
